@@ -9,7 +9,8 @@ index.html        Start
 vision.html       Vision
 workshop.html     Workshop (mit Buchungsformular)
 kollektiv.html    Kollektiv / Team
-css/style.css     Gestaltung (Farben oben unter :root)
+css/style.css     Gestaltung (Farben und Abstände oben unter :root)
+fonts/            Schriften Bricolage Grotesque und Archivo (lokal, ohne Google)
 js/main.js        Buchungsformular
 bilder/           Bilder
 ```
