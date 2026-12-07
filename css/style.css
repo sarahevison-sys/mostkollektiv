@@ -1,0 +1,387 @@
+/* mostKollektiv – Stylesheet
+   Farben und Schrift übernommen von der bisherigen Wix-Seite */
+
+:root {
+  --blau: #4665e6;
+  --blau-aktiv: #0057e1;
+  --rot: #e21c21;
+  --gelb: #fcf674;
+  --rosa: #fec3db;
+  --rosa-hell: #f5c1d6;
+  --text: #000624;
+  --linie: #c9c9c9;
+  --breite: 800px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  background: #fff;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+.container {
+  width: 100%;
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Kopfzeile ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  padding: 26px 0 18px;
+}
+
+.logo {
+  display: block;
+  width: 195px;
+  margin: 0 auto 20px;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.nav a {
+  display: block;
+  padding: 9px 4px;
+  border: 1px solid var(--text);
+  text-align: center;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  transition: background .15s, color .15s;
+}
+
+.nav a:hover { background: var(--rosa); }
+
+.nav a[aria-current="page"] {
+  background: var(--blau-aktiv);
+  border-color: var(--blau-aktiv);
+  color: #fff;
+}
+
+/* ---------- Titel mit farbigem Balken ---------- */
+
+.marke {
+  display: inline-block;
+  font-weight: 900;
+  line-height: 1.15;
+  padding: 2px 6px;
+  margin: 0;
+}
+
+.titel-gross { font-size: clamp(34px, 7vw, 56px); padding: 6px 14px; }
+.titel { font-size: clamp(24px, 4.5vw, 34px); }
+.titel-klein { font-size: clamp(20px, 3.5vw, 26px); }
+
+.rot-auf-gelb  { color: var(--rot);  background: var(--gelb); }
+.blau-auf-gelb { color: var(--blau); background: var(--gelb); }
+.blau-auf-rosa { color: var(--blau); background: var(--rosa); }
+.rot-auf-rosa  { color: var(--rot);  background: var(--rosa); }
+.rosa-auf-gelb { color: var(--rosa-hell); background: var(--gelb); }
+
+.zentriert { text-align: center; }
+
+.untertitel {
+  color: var(--blau);
+  font-weight: 900;
+  font-size: clamp(17px, 3vw, 22px);
+  text-align: center;
+  margin: 18px 0 0;
+}
+
+/* ---------- Inhalt ---------- */
+
+main { padding-bottom: 40px; }
+
+section { padding: 28px 0; }
+
+section + section { border-top: 1px solid var(--linie); }
+
+.text p { text-align: justify; margin: 0 0 12px; }
+
+.zwischentitel {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 26px 0 8px;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  background: var(--blau);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 1px solid var(--blau);
+}
+
+.button:hover { background: #fff; color: var(--blau); }
+
+/* ---------- Startseite: Kachelraster ---------- */
+
+.kacheln {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 34px 0 28px;
+}
+
+.kachel {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.kachel img {
+  position: absolute;
+  max-width: 88%;
+  max-height: 88%;
+  object-fit: contain;
+  transition: opacity .2s;
+}
+
+.kachel .grau { opacity: 0; }
+.kachel:hover .grau { opacity: 1; }
+.kachel:hover .farbig { opacity: 0; }
+
+.bg-blau { background: var(--blau); }
+.bg-rot  { background: var(--rot); }
+.bg-gelb { background: var(--gelb); }
+.bg-rosa { background: var(--rosa); }
+
+/* ---------- Veranstaltungen ---------- */
+
+.termine { list-style: none; margin: 24px 0 0; padding: 0; }
+
+.termin {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 4px 18px;
+  align-items: start;
+  margin-bottom: 30px;
+}
+
+.termin-datum {
+  text-align: right;
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--rosa-hell);
+}
+
+.termin-ort { display: block; font-size: 13px; font-weight: 400; color: var(--text); }
+
+.termin-titel {
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--blau);
+  margin: 0;
+}
+
+.termin-anlass { display: block; font-size: 13px; font-weight: 400; color: var(--text); }
+
+.termin-link {
+  align-self: center;
+  padding: 8px 16px;
+  background: var(--rosa-hell);
+  color: var(--blau);
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.termin-link:hover { background: var(--blau); color: #fff; }
+
+/* ---------- Unterstützung ---------- */
+
+.partner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 70px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.partner img { height: 74px; width: auto; }
+
+/* ---------- Workshop ---------- */
+
+.eckdaten {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 24px;
+  align-items: center;
+}
+
+.eckdaten ul { margin: 16px 0 0; padding-left: 20px; }
+.eckdaten li { margin-bottom: 4px; }
+
+.stimmen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.stimmen h2 { margin-bottom: 26px; }
+
+.blase {
+  position: relative;
+  padding: 16px 18px;
+  margin: 0 0 46px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.blase::after {
+  content: "";
+  position: absolute;
+  bottom: -22px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.blase-blau { background: var(--blau); }
+.blase-blau::after {
+  left: 22px;
+  border-width: 22px 22px 0 0;
+  border-color: var(--blau) transparent transparent transparent;
+}
+
+.blase-rot { background: var(--rot); }
+.blase-rot::after {
+  right: 22px;
+  border-width: 0 22px 22px 0;
+  border-color: transparent var(--rot) transparent transparent;
+}
+
+.blase p { margin: 0; }
+.blase .wer { text-align: right; margin-top: 10px; }
+
+/* ---------- Formular ---------- */
+
+.formular {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  margin-top: 22px;
+}
+
+.formular .ganz { grid-column: 1 / -1; }
+
+.formular label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blau);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.formular input,
+.formular textarea {
+  width: 100%;
+  padding: 9px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--rosa);
+  border: 1px solid var(--blau);
+  border-radius: 0;
+}
+
+.formular textarea { min-height: 90px; resize: vertical; }
+
+.formular input:focus,
+.formular textarea:focus { outline: 2px solid var(--blau); outline-offset: 1px; }
+
+.formular button {
+  grid-column: 1 / -1;
+  padding: 11px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--rosa-hell);
+  border: 0;
+  cursor: pointer;
+}
+
+.formular button:hover { background: var(--blau); }
+
+.hinweis { font-size: 13px; margin-top: 26px; }
+
+/* ---------- Kollektiv ---------- */
+
+.teamfoto { border: 7px solid var(--gelb); margin: 22px 0 6px; }
+
+.bildlegende { font-size: 12px; margin: 0; }
+
+.person { padding: 22px 26px; margin: 26px 0; }
+.person h2 { font-size: 16px; margin-bottom: 12px; }
+.person p { text-align: justify; margin: 0; }
+
+.namen-blau-auf-rosa { color: var(--rosa); background: var(--blau); }
+.namen-gelb-auf-rot  { color: var(--gelb); background: var(--rot); }
+.namen-rot-auf-gelb  { color: var(--rot);  background: var(--gelb); }
+.namen-blau-auf-rosa2 { color: var(--blau); background: var(--rosa-hell); }
+
+/* ---------- Literatur ---------- */
+
+.literatur p { font-size: 11px; margin: 0 0 6px; text-align: left; }
+
+/* ---------- Fusszeile ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--linie);
+  padding: 10px 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* ---------- Kleine Bildschirme ---------- */
+
+@media (max-width: 640px) {
+  .site-header { position: static; padding: 16px 0 12px; }
+  .logo { width: 150px; margin-bottom: 14px; }
+  .nav { grid-template-columns: repeat(2, 1fr); }
+  .kacheln { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .termin { grid-template-columns: 1fr; gap: 2px; }
+  .termin-datum { text-align: left; }
+  .termin-link { justify-self: start; margin-top: 8px; }
+  .eckdaten, .stimmen, .formular { grid-template-columns: 1fr; }
+  .stimmen { gap: 0; }
+  .text p, .person p { text-align: left; }
+}
