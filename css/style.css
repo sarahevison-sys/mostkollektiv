@@ -200,7 +200,7 @@ section + section { border-top: 1px solid var(--linie); }
   color: var(--rosa-hell);
 }
 
-.termin-ort { display: block; font-size: 13px; font-weight: 400; color: var(--text); }
+.termin-ort { display: block; font-size: 13px; font-weight: 500; color: #555a63; }
 
 .termin-titel {
   font-weight: 900;
