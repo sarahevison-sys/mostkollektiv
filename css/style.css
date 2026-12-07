@@ -398,8 +398,6 @@ a.termin-link:hover { background: var(--blau); color: #fff; }
 .kachel:nth-child(n+5):nth-child(4n+4) { border-radius: 32px; }
 .kachel img { max-width: 74%; max-height: 74%; }
 
-/* Datum in Blau statt Hellrosa (besser lesbar) */
-.termin-datum { color: var(--blau); }
 
 /* Sprechblasen und Personenkarten mit runden Ecken */
 .blase { border-radius: 26px; font-size: 14px; }
