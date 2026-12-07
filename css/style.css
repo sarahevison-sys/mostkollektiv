@@ -1,5 +1,6 @@
 /* mostKollektiv – Stylesheet
-   Farben und Schrift übernommen von der bisherigen Wix-Seite */
+   Farben und Aufbau von der bisherigen Wix-Seite übernommen.
+   Schrift: Bricolage Grotesque. Formen: runde Sticker, Bögen und Pillen (siehe unten). */
 
 :root {
   --blau: #4665e6;
@@ -19,7 +20,8 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  font-family: "Bricolage Grotesque", "Poppins", Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
   font-weight: 400;
   font-size: 15px;
   line-height: 1.45;
@@ -114,7 +116,7 @@ a { color: inherit; }
 
 /* ---------- Inhalt ---------- */
 
-main { padding-bottom: 40px; }
+main.container { padding-bottom: 40px; }
 
 section { padding: 28px 0; }
 
@@ -370,6 +372,53 @@ a.termin-link:hover { background: var(--blau); color: #fff; }
   text-align: center;
   font-size: 11px;
 }
+
+/* ---------- Neue Formen ---------- */
+
+/* Navigation und Knöpfe als Pillen */
+.nav a { border-radius: 999px; font-size: 13px; font-weight: 600; }
+.button, .termin-link, .formular button { border-radius: 999px; }
+.button { font-size: 13px; padding: 11px 20px; }
+
+/* Titel als leicht schräg geklebte Sticker */
+.marke { font-weight: 800; letter-spacing: -0.01em; border-radius: 18px; padding: 4px 14px; transform: rotate(-1.5deg); }
+.titel-gross { border-radius: 28px; padding: 8px 24px; transform: rotate(-2deg); }
+.zentriert .marke { transform: rotate(-2deg); }
+.untertitel { font-weight: 800; letter-spacing: -0.01em; }
+.termin-titel, .termin-datum { font-weight: 800; letter-spacing: -0.01em; }
+
+/* Kacheln: vier verschiedene Formen im Wechsel */
+.kachel:nth-child(4n+1) { border-radius: 50%; }
+.kachel:nth-child(4n+2) { border-radius: 999px 999px 0 0; }
+.kachel:nth-child(4n+3) { border-radius: 32px; }
+.kachel:nth-child(4n+4) { border-radius: 0 999px 999px 999px; }
+.kachel:nth-child(n+5):nth-child(4n+1) { border-radius: 0 0 999px 999px; }
+.kachel:nth-child(n+5):nth-child(4n+2) { border-radius: 50%; }
+.kachel:nth-child(n+5):nth-child(4n+3) { border-radius: 999px 0 999px 999px; }
+.kachel:nth-child(n+5):nth-child(4n+4) { border-radius: 32px; }
+.kachel img { max-width: 74%; max-height: 74%; }
+
+/* Datum in Blau statt Hellrosa (besser lesbar) */
+.termin-datum { color: var(--blau); }
+
+/* Sprechblasen und Personenkarten mit runden Ecken */
+.blase { border-radius: 26px; font-size: 14px; }
+.blase-blau { border-bottom-left-radius: 4px; }
+.blase-rot  { border-bottom-right-radius: 4px; }
+.blase::after { display: none; }
+.person { border-radius: 40px 40px 40px 6px; padding: 28px 32px; }
+.person:nth-of-type(even) { border-radius: 40px 40px 6px 40px; }
+
+/* Teamfoto als Bogen */
+.teamfoto { border-radius: 400px 400px 24px 24px; border-width: 8px; }
+
+/* Formularfelder */
+.formular input, .formular textarea { border-radius: 14px; border-width: 2px; }
+.formular button { background: var(--blau); padding: 14px; }
+.formular button:hover { background: var(--rot); }
+
+/* Werkstatt-Bild im Workshop */
+.eckdaten img { border-radius: 24px; }
 
 /* ---------- Kleine Bildschirme ---------- */
 
