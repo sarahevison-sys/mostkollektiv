@@ -1,8 +1,6 @@
 /* mostKollektiv – Stylesheet
    Farben und Aufbau von der bisherigen Wix-Seite übernommen.
-   Gestaltung angelehnt an das Unterrichtsmaterial «ABC Jugoslawiens» (März 2026):
-   breite Titelschrift (Archivo Expanded statt Horizon), Poppins, schräge Balken,
-   blau-rosa Rasterdruck und geometrische Ornamente in Rosa. */
+   Schrift: Bricolage Grotesque. Formen: runde Sticker, Bögen und Pillen (siehe unten). */
 
 :root {
   --blau: #4665e6;
@@ -13,9 +11,6 @@
   --rosa-hell: #f5c1d6;
   --text: #000624;
   --linie: #c9c9c9;
-  --heft-blau: #3b6da9;
-  --heft-rosa: #eab2bb;
-  --titel: "Archivo", "Arial Black", sans-serif;
   --breite: 800px;
 }
 
@@ -25,7 +20,8 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  font-family: "Bricolage Grotesque", "Poppins", Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
   font-weight: 400;
   font-size: 15px;
   line-height: 1.45;
@@ -377,71 +373,54 @@ a.termin-link:hover { background: var(--blau); color: #fff; }
   font-size: 11px;
 }
 
-/* ---------- Gestaltung wie im Unterrichtsmaterial ---------- */
+/* ---------- Neue Formen ---------- */
 
-/* Breite Titelschrift */
-.marke, .untertitel, .termin-titel, .termin-datum, .nav a, .button, .termin-link, .formular button, .zwischentitel {
-  font-family: var(--titel);
-  font-variation-settings: "wdth" 125;
-  font-stretch: 125%;
-}
-.marke { font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em; padding: 4px 16px; transform: rotate(-2deg); }
-section:nth-of-type(even) .marke { transform: rotate(1.5deg); }
-.titel-gross { font-size: clamp(30px, 6vw, 50px); padding: 8px 22px; }
-.titel { font-size: clamp(22px, 4vw, 30px); }
-.titel-klein { font-size: clamp(18px, 3vw, 22px); }
-.untertitel { font-weight: 800; font-size: clamp(14px, 2.4vw, 18px); letter-spacing: 0.01em; }
-.termin-titel, .termin-datum { font-weight: 900; font-size: 22px; }
-.zwischentitel { font-weight: 800; font-size: 14px; }
-.person h2 { font-size: 14px; }
-.nav a { font-weight: 700; font-size: 11px; }
-.button, .termin-link, .formular button { font-weight: 800; font-size: 11px; letter-spacing: 0.02em; }
+/* Navigation und Knöpfe als Pillen */
+.nav a { border-radius: 999px; font-size: 13px; font-weight: 600; }
+.button, .termin-link, .formular button { border-radius: 999px; }
+.button { font-size: 13px; padding: 11px 20px; }
 
-/* Titelbild wie das Heft-Cover: Tito im Rasterdruck mit schrägen Begriffs-Balken */
-.cover { position: relative; overflow: visible; }
-.ornament { position: absolute; top: 120px; width: 90px; height: auto; pointer-events: none; }
-.ornament-links { left: -120px; }
-.ornament-rechts { right: -120px; top: 200px; }
-.cover-bild { position: relative; max-width: 420px; margin: 26px auto 10px; }
-.cover-bild img { width: 100%; }
-.baender { list-style: none; margin: 0; padding: 0; position: absolute; left: -18%; right: -18%; top: 30%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.band { font-family: var(--titel); font-variation-settings: "wdth" 125; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(22px, 5vw, 40px); line-height: 1; padding: 10px 26px; }
-.band-rosa { background: var(--heft-rosa); color: var(--heft-blau); }
-.band-blau { background: var(--heft-blau); color: #fff; }
-.band:nth-child(1) { transform: rotate(4deg); }
-.band:nth-child(2) { transform: rotate(-1deg); }
-.band:nth-child(3) { transform: rotate(3deg) translateX(-10px); }
+/* Titel als leicht schräg geklebte Sticker */
+.marke { font-weight: 800; letter-spacing: -0.01em; border-radius: 18px; padding: 4px 14px; transform: rotate(-1.5deg); }
+.titel-gross { border-radius: 28px; padding: 8px 24px; transform: rotate(-2deg); }
+.zentriert .marke { transform: rotate(-2deg); }
+.untertitel { font-weight: 800; letter-spacing: -0.01em; }
+.termin-titel, .termin-datum { font-weight: 800; letter-spacing: -0.01em; }
 
-/* Kacheln: geometrische Formen aus dem Heft (Kreis, Viertelkreis, Halbkreis, Quadrat) */
-.kachel:nth-child(8n+1) { border-radius: 50%; }
-.kachel:nth-child(8n+2) { border-radius: 100% 0 0 0; }
-.kachel:nth-child(8n+3) { border-radius: 999px 999px 0 0; }
-.kachel:nth-child(8n+4) { border-radius: 0; }
-.kachel:nth-child(8n+5) { border-radius: 0; }
-.kachel:nth-child(8n+6) { border-radius: 0 0 999px 999px; }
-.kachel:nth-child(8n+7) { border-radius: 0 100% 0 0; }
-.kachel:nth-child(8n+8) { border-radius: 50%; }
-.kachel img { max-width: 76%; max-height: 76%; }
+/* Kacheln: vier verschiedene Formen im Wechsel */
+.kachel:nth-child(4n+1) { border-radius: 50%; }
+.kachel:nth-child(4n+2) { border-radius: 999px 999px 0 0; }
+.kachel:nth-child(4n+3) { border-radius: 32px; }
+.kachel:nth-child(4n+4) { border-radius: 0 999px 999px 999px; }
+.kachel:nth-child(n+5):nth-child(4n+1) { border-radius: 0 0 999px 999px; }
+.kachel:nth-child(n+5):nth-child(4n+2) { border-radius: 50%; }
+.kachel:nth-child(n+5):nth-child(4n+3) { border-radius: 999px 0 999px 999px; }
+.kachel:nth-child(n+5):nth-child(4n+4) { border-radius: 32px; }
+.kachel img { max-width: 74%; max-height: 74%; }
 
-/* Personen: Name als schräger Balken */
-.person .marke { transform: rotate(-2deg); }
 
-/* Teamfoto mit rosa Rahmen wie im Heft */
-.teamfoto { border-color: var(--heft-rosa); }
+/* Sprechblasen und Personenkarten mit runden Ecken */
+.blase { border-radius: 26px; font-size: 14px; }
+.blase-blau { border-bottom-left-radius: 4px; }
+.blase-rot  { border-bottom-right-radius: 4px; }
+.blase::after { display: none; }
+.person { border-radius: 40px 40px 40px 6px; padding: 28px 32px; }
+.person:nth-of-type(even) { border-radius: 40px 40px 6px 40px; }
 
-/* Formular */
-.formular button { background: var(--heft-blau); padding: 14px; }
+/* Teamfoto als Bogen */
+.teamfoto { border-radius: 400px 400px 24px 24px; border-width: 8px; }
+
+/* Formularfelder */
+.formular input, .formular textarea { border-radius: 14px; border-width: 2px; }
+.formular button { background: var(--blau); padding: 14px; }
 .formular button:hover { background: var(--rot); }
+
+/* Werkstatt-Bild im Workshop */
+.eckdaten img { border-radius: 24px; }
 
 /* ---------- Kleine Bildschirme ---------- */
 
-@media (max-width: 1060px) {
-  .ornament { display: none; }
-}
-
 @media (max-width: 640px) {
-  .baender { left: -4%; right: -4%; }
-  .band { font-size: 20px; padding: 8px 14px; }
   .site-header { position: static; padding: 16px 0 12px; }
   .logo { width: 150px; margin-bottom: 14px; }
   .nav { grid-template-columns: repeat(2, 1fr); }
