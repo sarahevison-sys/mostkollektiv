@@ -381,11 +381,21 @@ a.termin-link:hover { background: var(--blau); color: #fff; }
 .button { font-size: 13px; padding: 11px 20px; }
 
 /* Titel als leicht schräg geklebte Sticker */
-.marke { font-weight: 800; letter-spacing: -0.01em; border-radius: 18px; padding: 4px 14px; transform: rotate(-1.5deg); }
-.titel-gross { border-radius: 28px; padding: 8px 24px; transform: rotate(-2deg); }
-.zentriert .marke { transform: rotate(-2deg); }
-.untertitel { font-weight: 800; letter-spacing: -0.01em; }
-.termin-titel, .termin-datum { font-weight: 800; letter-spacing: -0.01em; }
+.marke { font-weight: 900; letter-spacing: 0.01em; border-radius: 18px; padding: 4px 14px; }
+.titel-gross { border-radius: 28px; padding: 8px 24px; font-size: clamp(28px, 5.6vw, 48px); }
+.untertitel { font-weight: 800; letter-spacing: 0.01em; font-size: clamp(14px, 2.4vw, 18px); }
+.termin-titel, .termin-datum { font-weight: 900; letter-spacing: 0.01em; font-size: 22px; }
+
+/* Titelschrift wie im Unterrichtsmaterial (Archivo Expanded statt Horizon) */
+.marke, .untertitel, .termin-titel, .termin-datum, .zwischentitel {
+  font-family: "Archivo", "Arial Black", sans-serif;
+  font-variation-settings: "wdth" 125;
+  font-stretch: 125%;
+}
+.titel { font-size: clamp(22px, 4vw, 30px); }
+.titel-klein { font-size: clamp(18px, 3vw, 22px); }
+.zwischentitel { font-weight: 800; font-size: 14px; }
+.person h2 { font-size: 14px; }
 
 /* Kacheln: vier verschiedene Formen im Wechsel */
 .kachel:nth-child(4n+1) { border-radius: 50%; }
