@@ -10,16 +10,13 @@ vision.html       Vision
 workshop.html     Workshop (mit Buchungsformular)
 kollektiv.html    Kollektiv / Team
 css/style.css     Gestaltung (Farben oben unter :root)
-js/main.js        Bild-Ersatz und Formular
-bilder/           Bilder (mit bilder-holen.command füllen)
+js/main.js        Buchungsformular
+bilder/           Bilder
 ```
 
-## 1. Bilder holen (einmalig, solange Wix noch läuft)
+## 1. Bilder
 
-Rechtsklick auf `bilder-holen.command` → **Öffnen**. Das Skript lädt alle 21 Bilder in den Ordner `bilder/`.
-Alternativ im Terminal: `bash bilder-holen.command`
-
-Solange ein Bild im Ordner fehlt, lädt die Seite es automatisch noch von Wix. Sobald Wix gekündigt ist, müssen die Bilder im Ordner liegen.
+Alle Bilder liegen im Ordner `bilder/` (verkleinert für schnelle Ladezeiten). Neue Bilder dort ablegen und mit `bilder/DATEINAME` einbinden.
 
 ## 2. Auf GitHub veröffentlichen
 
